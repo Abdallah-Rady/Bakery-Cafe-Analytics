@@ -8,19 +8,24 @@
 [![Status](https://img.shields.io/badge/Status-Completed-2EA44F?style=for-the-badge)](#)
 [![Author](https://img.shields.io/badge/Author-Abdallah_Rady-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/abdallah-rady-747755436/)
 
-**Transforming raw multi-branch bakery & cafe transactions into executive KPIs, customer segmentation, A/B testing insights, and interactive Power BI storytelling.**
+**Transforming multi-branch bakery & cafe transactions into executive KPIs, customer segmentation, A/B testing insights, and interactive Power BI storytelling.**
 
-[Explore SQL Scripts](sql/) • [Dashboard Preview](#-dashboard-preview) • [Project Architecture](#-project-architecture) • [Connect with Me](#-author)
+[Executive KPIs](#-executive-kpis) • [Dashboard Preview](#-dashboard-preview) • [Key Insights](#-key-findings--insights) • [Playbook](#-actionable-recommendations-what-drives-growth) • [SQL Pipeline](#-sql-modules-breakdown)
 
 </div>
 
 ---
 
-## 📌 Project Overview
+## 📌 Executive KPIs
 
-This project delivers a complete **end-to-end analytics pipeline** for a multi-branch Bakery & Cafe chain (`BakeryCafeDB`). Designed with an executive mindset, it connects raw CSV ingestion and relational modeling directly to **34 deduplicated business queries**, **statistical dispersion & A/B testing**, and a **multi-page Power BI dashboard**.
-
-> **Core Focus:** Revenue optimization, branch performance benchmarking, customer retention & segmentation, menu profitability, and peak-hour staffing readiness.
+| Metric | Value | Context |
+| :--- | :---: | :--- |
+| **Total Revenue** | **6.36M** | Exact table total: **6,355,995.00** (vs. **3.10M** LY) |
+| **YoY Growth** | **104.9%** | Strong year-over-year expansion |
+| **Total Orders** | **34K** | Table sum: **33,950** completed orders |
+| **Units Sold** | **114K** | Total menu volume across all categories |
+| **Average Order Value (AOV)** | **187.22** | Revenue per order across channels |
+| **Customers & Avg Spend** | **2K** / **2.58K** | VIP revenue share: **22.8%** |
 
 ---
 
@@ -30,16 +35,16 @@ This project delivers a complete **end-to-end analytics pipeline** for a multi-b
   [ Raw CSV Extracts ]
            │
            ▼  (01_schema_and_load.sql)
-  [ SQL Server: BakeryCafeDB ] ─── 6 Normalized Tables (branches, customers, products, employees, orders, order_items)
+  [ SQL Server: BakeryCafeDB ] ─── 6 Relational Tables (branches, customers, products, employees, orders, order_items)
            │
            ▼  (02_quality_indexes_and_stats.sql)
-  [ Data Quality & Performance ] ── Row Counts, Reconciliation, Covering Indexes & IO/TIME Stats
+  [ Quality & Performance ] ────── Reconciliation, Covering Indexes & IO/TIME Stats
            │
            ├──► (03_analysis_queries.sql) ────────► 34 Deduplicated Business Queries (Q1–Q34)
            ├──► (04_ab_testing_and_statistics.sql) ► IQR, STDEV, NTILE Segmentation & A/B Tests
            │
            ▼  (05_powerbi_views.sql)
-  [ Semantic Reporting Views ] ──── Clean Views (sales_detail, vw_monthly_kpis, vw_customer_360, vw_branch_performance)
+  [ Semantic Reporting Views ] ──── Clean Views for Power BI Modeling (no SELECT *)
            │
            ▼
-  [ Power BI Interactive Dashboard ] ─── Executive Overview • Customer Insights • Menu & Timing
+  [ Power BI Interactive Dashboard ] ─── Executive Overview • Customer Intelligence • Menu & Timing
